@@ -81,12 +81,12 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 // Floating + View Resume wiring
 (function wireResume() {
-  var resumeUrl = "resume.pdf";
+  var resumeUrl = "prasad_resume.pdf";
   var anchors = [document.getElementById("floating-resume"), document.querySelector('#resume a'), document.getElementById("view-resume")];
   anchors.forEach(function (a) {
     if (!a) return;
     a.setAttribute("href", resumeUrl);
-    a.setAttribute("download", "Prasad_Pinninti_Resume.pdf");
+    a.setAttribute("download", "Prasad_Pinninti_prasad_resume.pdf");
   });
 })();
 
