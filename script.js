@@ -79,14 +79,20 @@ document.getElementById("year").textContent = new Date().getFullYear();
   }, { passive: true });
 })();
 
-// Floating + View Resume wiring
+// View opens the PDF; Download saves it
 (function wireResume() {
   var resumeUrl = "prasad_resume.pdf";
-  var anchors = [document.getElementById("floating-resume"), document.querySelector('#resume a'), document.getElementById("view-resume")];
-  anchors.forEach(function (a) {
-    if (!a) return;
+  var fileName = "Prasad_Pinninti_Resume.pdf";
+  document.querySelectorAll('[data-resume="view"]').forEach(function (a) {
     a.setAttribute("href", resumeUrl);
-    a.setAttribute("download", "Prasad_Pinninti_prasad_resume.pdf");
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noreferrer noopener");
+    a.removeAttribute("download");
+  });
+  document.querySelectorAll('[data-resume="download"]').forEach(function (a) {
+    a.setAttribute("href", resumeUrl);
+    a.setAttribute("download", fileName);
+    a.removeAttribute("target");
   });
 })();
 
